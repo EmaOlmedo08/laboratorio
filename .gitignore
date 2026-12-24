@@ -1,0 +1,6 @@
+# Claves y todo lo que las lleva adentro (el programa compilado también)
+secrets.yaml
+*.bin
+salida/
+.esphome/
+node_modules/

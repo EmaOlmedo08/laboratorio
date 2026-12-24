@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Probar un relé</title>
+<meta name="theme-color" content="#293935">
+<link rel="icon" href="../iconos/icono-192.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div id="app"><main class="guia">
+<div class="barra"><a class="salir" href="../index.html#placa">Volver</a></div>
+<h1>Probar un relé</h1>
+<p>Un relé puede prenderse solo al enchufar la placa, antes de que arranque el programa. Se prueba primero sin nada conectado, y después con una carga de 12 V.</p>
+<div class="peligro" style="margin-top:14px"><b>Nada de 220 V</b>Aunque el relé diga 250 V, la plaquita, el protoboard y los cables de prueba no son para eso. Con 220 V, solo junto a un electricista matriculado.</div>
+<h2>Qué necesitás</h2>
+<ul>
+<li>La placa con el primer programa andando, como en <a href="armar-la-placa.html">Armar la placa</a>.</li>
+<li>Un módulo relé con bobina de 5 V que se active con nivel alto y acepte 3,3 V en la entrada. Muchos traen un puentecito H/L: va en H.</li>
+<li>Una resistencia de 10 kΩ y un multímetro.</li>
+<li>Para el final: una tira LED de 12 V, su fuente y un fusible de 1 A.</li>
+</ul>
+<h2>Cómo se conecta</h2>
+<ol>
+<li>Desenchufá todo.</li>
+<li>Del módulo a la placa: DC+ o VCC a 5V (o VIN), DC− o GND a GND, e IN a la pata 23, en lugar del LED. En la página se sigue llamando «LED».</li>
+<li>La resistencia de 10 kΩ va entre IN y GND. Mantiene el relé apagado mientras la placa todavía no manda nada. Esto lo resuelve el circuito, no el programa.</li>
+<li>En los bornes del relé usá COM y NO («normalmente abierto»): así, sin energía, la carga queda desconectada.</li>
+</ol>
+<h2>Las tres pruebas, sin carga</h2>
+<p>Con el multímetro en continuidad entre COM y NO. Solo tiene que sonar cuando lo prendés vos.</p>
+<table>
+<tr><th>Prueba</th><th>Pasa si</th></tr>
+<tr><td><strong>Al encender.</strong> Enchufá la placa 10 veces y escuchá.</td><td>Ni un clic, ni un pitido, en ninguna de las 10.</td></tr>
+<tr><td><strong>Al cortar la luz.</strong> Con el relé prendido, desenchufá. Volvé a enchufar.</td><td>Se abre al cortar y sigue abierto cuando vuelve.</td></tr>
+<tr><td><strong>Al perder conexión.</strong> Con el relé prendido, apagá el wifi del celular.</td><td>Se abre solo. Anotá cuánto tarda.</td></tr>
+</table>
+<p>Si falla una sola vez, no conectes nada y no lo arregles solo con el programa.</p>
+<h2>Si se prende al enchufar</h2>
+<ul>
+<li>Es un módulo que se activa con nivel bajo, o el puentecito está en L. Pasalo a H.</li>
+<li>Si no tiene puentecito, no sirve para este programa: hay que cambiar el circuito y agregarle <code>inverted: true</code> a la salida, y volver a hacer las tres pruebas.</li>
+<li>Si usás otra pata, evitá 0, 2, 5, 12 y 15, que participan del arranque, y 34 a 39, que solo leen.</li>
+</ul>
+<h2>Con la carga de 12 V</h2>
+<ol>
+<li>Con todo desenchufado: positivo de la fuente, fusible, COM; de NO al positivo de la tira; negativo de la tira al negativo de la fuente.</li>
+<li>Repetí las tres pruebas mirando la tira.</li>
+<li>Si la carga es un motor, un ventilador o una electroválvula, poné un diodo 1N4007 en paralelo con ella, con la raya hacia el positivo: absorbe el pico al cortar.</li>
+</ol>
+<p class="chico suave" style="margin-top:20px">Esta guía todavía no se probó en una placa real. Al hacerla, anotá en ESTADO.md el módulo que usaste y cómo dieron las tres pruebas.</p>
+</main></div>
+</body>
+</html>

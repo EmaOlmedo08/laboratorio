@@ -1,0 +1,97 @@
+# Primer programa: un LED y un sensor de temperatura, desde el celular, sin router ni internet.
+# La placa crea la red "Lab" y muestra su página en http://192.168.4.1
+# No maneja relés ni 220 V. Cableado: guias/armar-la-placa.html
+
+esphome:
+  name: lab
+  friendly_name: Lab
+  min_version: 2026.12.0
+  includes:
+    - <esp_wifi.h>       # para contar los celulares conectados (ver "interval")
+
+esp32:
+  variant: esp32        # ESP32 común (WROOM-32). Para S3 o C3 cambiá esto y revisá las patas.
+  framework:
+    type: esp-idf
+
+logger:
+
+# Solo su propia red. Sin "networks:" ni "api:" no hay a quién esperar,
+# y por eso la placa no se reinicia sola cada 15 minutos.
+wifi:
+  ap:
+    ssid: "Lab"
+    password: !secret red_clave
+
+web_server:
+  version: 3
+  local: true           # la página va adentro de la placa: anda sin internet
+  auth:
+    type: digest        # la clave no viaja a la vista
+    username: !secret pagina_usuario
+    password: !secret pagina_clave
+  sorting_groups:
+    - id: grupo_control
+      name: "Prender y apagar"
+      sorting_weight: 10
+    - id: grupo_medir
+      name: "Medir"
+      sorting_weight: 20
+    - id: grupo_placa
+      name: "La placa"
+      sorting_weight: 30
+
+# Permite actualizar el programa desde la página, con lab.ota.bin
+ota:
+  - platform: web_server
+
+switch:
+  - platform: gpio
+    id: led
+    name: "LED"
+    icon: mdi:led-on
+    pin: GPIO23
+    restore_mode: ALWAYS_OFF      # siempre arranca apagado
+    web_server:
+      sorting_group_id: grupo_control
+
+# Si se va el último celular, se apaga lo que haya quedado prendido.
+globals:
+  - id: sin_nadie
+    type: int
+    initial_value: "0"
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          wifi_sta_list_t lista = {};
+          bool hay = esp_wifi_ap_get_sta_list(&lista) == ESP_OK && lista.num > 0;
+          id(sin_nadie) = hay ? 0 : id(sin_nadie) + 1;
+          if (id(sin_nadie) == 10 && id(led).state) {
+            ESP_LOGW("lab", "Sin celulares conectados: apago la salida");
+            id(led).turn_off();
+          }
+
+one_wire:
+  - platform: gpio
+    pin: GPIO4
+
+sensor:
+  - platform: dallas_temp         # DS18B20. Sin el sensor conectado, muestra "NA" y lo demás anda igual.
+    name: "Temperatura"
+    update_interval: 5s
+    web_server:
+      sorting_group_id: grupo_medir
+  - platform: uptime
+    name: "Encendida hace"
+    update_interval: 10s
+    web_server:
+      sorting_group_id: grupo_placa
+
+text_sensor:
+  - platform: version
+    name: "Programa"
+    hide_timestamp: true
+    web_server:
+      sorting_group_id: grupo_placa

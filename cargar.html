@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>Cargarle el programa</title>
+<meta name="theme-color" content="#293935">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="app"><main class="guia">
+<div class="barra"><a class="salir" href="index.html#placa">Volver</a></div>
+<h1>Cargarle el programa</h1>
+<p>Se hace una sola vez, con el cable. Después se actualiza por wifi desde la página de la placa.</p>
+<h2>Qué necesitás</h2>
+<ul>
+<li>Este celular con Chrome y conexión a internet.</li>
+<li>Un adaptador OTG: de un lado entra en el celular y del otro recibe un USB común. Si el cable de la placa ya es USB-C de los dos lados, puede no hacer falta.</li>
+<li>Un cable USB de datos. Muchos cables de cargador solo llevan corriente: si la placa prende y no aparece en la lista, probá otro.</li>
+<li>El archivo <strong>lab.factory.bin</strong>, guardado en Descargas. Lleva las claves de tu placa adentro: no lo publiques.</li>
+</ul>
+<h2>Paso a paso</h2>
+<ol>
+<li>Desconectá de la placa todo lo que no sea el cable USB y conectala al celular.</li>
+<li>Elegí el archivo:
+<div style="margin-top:10px"><button type="button" class="boton sec" id="elegir">Elegir el archivo</button><input type="file" id="archivo" hidden><p id="estado" role="status" class="suave">Todavía no elegiste ninguno.</p></div></li>
+<li>Tocá «Cargar». Chrome te muestra la placa en una lista: puede figurar como CP2102, CH340, USB Serial o parecido. Elegila y aceptá.
+<div id="lugar" style="margin-top:10px"><button type="button" class="boton" disabled>Cargar</button></div></li>
+<li>El cargador está en inglés. Tocá «Install», después «Next» y otra vez «Install». Si pregunta por «Erase device», es para borrar lo que la placa tenía: marcalo si venía de otro proyecto.</li>
+<li>Esperá sin mover el cable hasta «Installation complete». Puede tardar unos minutos.</li>
+<li>Desenchufala, volvela a enchufar y buscá la red «Lab» en el wifi.</li>
+</ol>
+<h2>Si no anda</h2>
+<table>
+<tr><th>Qué pasa</th><th>Qué probar</th></tr>
+<tr><td>La lista sale vacía</td><td>Otro cable, y activar OTG en los ajustes del celular si existe la opción.</td></tr>
+<tr><td>Se queda en «Connecting» o «Failed to initialize»</td><td>Mantené apretado el botón BOOT de la placa al tocar «Install» y soltalo cuando empiece.</td></tr>
+<tr><td>La placa se apaga y se prende</td><td>El celular no llega a alimentarla. Probá con el celular bien cargado o con otro.</td></tr>
+<tr><td>Nada de eso alcanza</td><td>Abrí esta misma página en una PC con Chrome o Edge y seguí los mismos pasos. Alcanza con una vez.</td></tr>
+</table>
+<p class="chico suave" style="margin-top:20px">Cargar desde Android es algo nuevo y acá todavía no se probó con una placa. El cargador es <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>, del equipo de ESPHome (licencia Apache 2.0).</p>
+</main></div>
+<script type="module" src="js/cargar.js"></script>
+</body>
+</html>

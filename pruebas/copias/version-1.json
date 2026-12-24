@@ -1,0 +1,56 @@
+{
+ "app": "laboratorio",
+ "exportado": "2025-12-24T18:13:24.000Z",
+ "datos": {
+  "version": 1,
+  "piezas": {
+   "pmy266btg97y": {
+    "id": "pmy266btg97y",
+    "nombre": "LED verde",
+    "tipo": "",
+    "lugar": "Caja 1",
+    "minimo": 0,
+    "nota": "",
+    "t": 1766600000000
+   }
+  },
+  "movimientos": [
+   {
+    "id": "mmy266bthw8f",
+    "t": 1766600000000,
+    "pieza": "pmy266btg97y",
+    "tipo": "entro",
+    "n": 8,
+    "nota": "Carga inicial"
+   },
+   {
+    "id": "mmy266btii4g",
+    "t": 1766600001000,
+    "pieza": "pmy266btg97y",
+    "tipo": "rompio",
+    "n": -1
+   }
+  ],
+  "proyectos": {
+   "ymy266btj2nd": {
+    "id": "ymy266btj2nd",
+    "nombre": "Barra de luces",
+    "nota": "",
+    "terminado": false,
+    "desde": 1766600002000,
+    "t": 1766600002000
+   }
+  },
+  "pedidos": {
+   "ymy266btj2nd|pmy266btg97y": {
+    "proyecto": "ymy266btj2nd",
+    "pieza": "pmy266btg97y",
+    "n": 8,
+    "desde": 1766600003000,
+    "t": 1766600003000
+   }
+  },
+  "ultimaCopia": "2025-12-24T18:13:24.000Z",
+  "desde": 1766600000000
+ }
+}

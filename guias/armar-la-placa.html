@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Armar la placa</title>
+<meta name="theme-color" content="#293935">
+<link rel="icon" href="../iconos/icono-192.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div id="app"><main class="guia">
+<div class="barra"><a class="salir" href="../index.html#placa">Volver</a></div>
+<h1>Armar la placa</h1>
+<p>Un LED y un sensor de temperatura, manejados desde el celular. Todo a 3,3 V: acá no entran ni relés ni 220 V.</p>
+<h2>Qué necesitás</h2>
+<ul>
+<li>Una ESP32 DevKit (la común, con módulo WROOM-32), con el programa ya cargado. Si no lo tiene, empezá por <a href="../cargar.html">Cargarle el programa</a>.</li>
+<li>Protoboard, cables y un cargador de celular con su cable USB.</li>
+<li>Un LED y una resistencia de 330 Ω (naranja, naranja, marrón).</li>
+<li>Un sensor DS18B20 y una resistencia de 4,7 kΩ (amarillo, violeta, rojo). Si el sensor viene montado en una plaquita, la resistencia ya está: no la pongas.</li>
+</ul>
+<h2>Cómo se conecta</h2>
+<svg viewBox="0 0 360 440" role="img" aria-label="Conexiones. Arriba: la pata 23 de la placa va a una resistencia de 330 ohm, de ahí a la pata larga del LED, y la pata corta del LED vuelve a GND. Abajo: el sensor DS18B20, con las letras hacia vos, lleva la pata izquierda a GND, la del medio a la pata 4 y la derecha a 3V3; una resistencia de 4,7 kilohm une la del medio con la derecha." font-family="Bahnschrift,'Roboto Condensed','Arial Narrow',sans-serif">
+<rect width="360" height="440" fill="#dcdbd1"/>
+<rect x="14" y="20" width="96" height="400" rx="8" fill="#1f2f33"/><rect x="30" y="32" width="64" height="58" rx="3" fill="#aeb4ad"/><text x="62" y="67" text-anchor="middle" font-size="16" fill="#1b2623">ESP32</text>
+<g font-size="17" fill="#eeeadf" text-anchor="end"><text x="98" y="126">23</text><text x="98" y="182">GND</text><text x="98" y="276">GND</text><text x="98" y="331">4</text><text x="98" y="386">3V3</text></g>
+<path d="M108 120H160" fill="none" stroke="#c98a12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 120H262V150" fill="none" stroke="#c98a12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 176H290V124" fill="none" stroke="#23302d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="160" y="109" width="54" height="22" rx="9" fill="#d9b98a" stroke="#1b2623" stroke-width="1.5"/><path d="M173 110v20M184 110v20" stroke="#d2691e" stroke-width="4"/><path d="M195 110v20" stroke="#5b3417" stroke-width="4"/>
+<path d="M252 124v-34a24 24 0 0 1 48 0v34z" fill="#d6473a" stroke="#1b2623" stroke-width="1.5"/>
+<g fill="#1b2623"><text x="187" y="100" text-anchor="middle" font-size="16">330 Ω</text><text x="276" y="56" text-anchor="middle" font-size="16">LED</text><text x="252" y="148" text-anchor="end" font-size="14">larga</text><text x="300" y="148" font-size="14">corta</text></g>
+<path d="M122 214H346" stroke="#a9aa9e" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M108 270H232" fill="none" stroke="#23302d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 325H232" fill="none" stroke="#1f63a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M108 380H232" fill="none" stroke="#b3261e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M172 325V380" fill="none" stroke="#1b2623" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="161" y="334" width="22" height="38" rx="8" fill="#d9b98a" stroke="#1b2623" stroke-width="1.5"/><path d="M162 343h20" stroke="#e3b505" stroke-width="4"/><path d="M162 353h20" stroke="#6b3fa0" stroke-width="4"/><path d="M162 363h20" stroke="#c0392b" stroke-width="4"/><circle cx="172" cy="325" r="5" fill="#1b2623"/><circle cx="172" cy="380" r="5" fill="#1b2623"/>
+<rect x="232" y="250" width="110" height="150" rx="6" fill="#23302d"/><g fill="#eeeadf" font-size="15"><text x="242" y="275">izquierda</text><text x="242" y="330">medio</text><text x="242" y="385">derecha</text></g><text transform="translate(322 325) rotate(90)" text-anchor="middle" font-size="16" fill="#aeb4ad">DS18B20</text>
+<text x="287" y="240" text-anchor="middle" font-size="14" fill="#1b2623">cara plana, a la vista</text><text x="188" y="358" font-size="15" fill="#1b2623">4,7 kΩ</text>
+</svg>
+<p class="chico suave">El sensor está dibujado acostado, con las patas hacia la placa. Guiate por el nombre impreso al lado de cada pata, no por la posición: cambia según el fabricante. La 23 puede decir D23, IO23 o G23, y la 4, D4, IO4 o G4. Los dos GND son lo mismo.</p>
+<ol>
+<li><strong>Desenchufá la placa.</strong> Se cablea siempre sin corriente.</li>
+<li>LED: de la pata 23 a la resistencia de 330 Ω, de ahí a la pata larga, y de la pata corta a GND.</li>
+<li>Sensor: miralo de frente, con la cara plana y las letras hacia vos. La pata izquierda va a GND, la del medio a la 4 y la derecha a 3V3. La resistencia de 4,7 kΩ une la del medio con la derecha.</li>
+<li>Repasá antes de enchufar: 3V3 y GND no se pueden tocar, y nada va a la pata que dice 5V o VIN.</li>
+<li>Enchufala. Si algo calienta o hay olor, desenchufá: casi siempre es el sensor puesto al revés.</li>
+</ol>
+<h2>Qué tenés que ver</h2>
+<ol>
+<li>A los 20 segundos aparece la red wifi «Lab». Conectate con su clave. Si el celular avisa que no tiene internet, elegí seguir conectado.</li>
+<li>Abrí <a href="http://192.168.4.1/">http://192.168.4.1</a> y poné el usuario y la clave de la página.</li>
+<li>Se ve una página en inglés con tres grupos: «Prender y apagar», «Medir» y «La placa».</li>
+</ol>
+<table>
+<tr><th>Hacé esto</th><th>Tiene que pasar</th></tr>
+<tr><td>Prendé «LED»</td><td>El LED prende en el momento.</td></tr>
+<tr><td>Mirá «Temperatura»</td><td>Un valor parecido al de la pieza. Si apretás el sensor con los dedos, sube en unos segundos.</td></tr>
+<tr><td>Con el LED prendido, desenchufá y enchufá</td><td>El LED queda apagado.</td></tr>
+<tr><td>Con el LED prendido, apagá el wifi del celular</td><td>A los 10 segundos de quedar sin ningún celular, se apaga solo. La placa puede tardar un rato en darse cuenta de que te fuiste: anotá cuánto.</td></tr>
+</table>
+<p>Esas dos últimas pruebas parecen un detalle con un LED. Con un relé son las que evitan un accidente.</p>
+<h2>Si no anda</h2>
+<table>
+<tr><th>Qué pasa</th><th>Qué mirar</th></tr>
+<tr><td>No aparece «Lab»</td><td>¿Prende la luz de la placa? Si no, cable o cargador. Si prende, falta cargar el programa.</td></tr>
+<tr><td>Conecta, pero la página no abre</td><td>Apagá los datos móviles un momento y escribí la dirección completa, con http://.</td></tr>
+<tr><td>El LED no prende</td><td>Está al revés: dalo vuelta. Si sigue, mirá que la pata sea la 23.</td></tr>
+<tr><td>La temperatura dice NA</td><td>Falta la resistencia de 4,7 kΩ o hay una pata cambiada. Revisá con la placa desenchufada y después volvé a enchufarla: el sensor se busca al arrancar.</td></tr>
+</table>
+<p class="chico suave" style="margin-top:20px">El programa compila, pero este armado todavía no se probó en una placa real. Lo que veas distinto, anotalo en ESTADO.md.</p>
+</main></div>
+</body>
+</html>
