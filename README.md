@@ -36,7 +36,7 @@ No hay nada que instalar aparte de [Node](https://nodejs.org) 22 o más nuevo. L
 |---|---|
 | Verla en la PC | `node herramientas/servidor.mjs` y abrir http://localhost:8123 |
 | Pruebas rápidas | `node --test` |
-| Usarla de punta a punta en pantalla de celular y sin conexión | `node pruebas/navegador/uso.mjs` |
+| Usarla de punta a punta en pantalla de celular y sin conexión | `node pruebas/navegador/uso.mjs` (varios minutos; con `uso.mjs fotos parte1,parte2` guarda capturas y corre solo esas partes) |
 | Dejar lista la versión para publicar | `node herramientas/sellar.mjs` |
 
 **Sellar** recalcula la versión de la copia sin conexión. Si no se hace, los celulares siguen con la anterior; `node --test` avisa.

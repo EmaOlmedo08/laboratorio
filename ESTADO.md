@@ -4,7 +4,7 @@
 
 ## Qué anda
 - **Inventario:** cargar, buscar, movimientos, reservar para proyectos, qué falta, lista de compras, copia, planilla CSV y consulta para pegar en Gemini. Comprobado sin conexión, con el servidor apagado.
-- **Guías** de armado y de prueba de relé, que se leen sin internet.
+- **Guías** de armado y de prueba de relé, que se leen sin internet. La de armado la siguieron en el papel dos IA en el lugar de un principiante, y se corrigió después de cada una. Falta que la siga una persona.
 - **Programa** `placa/primer-programa.yaml`: compila con ESPHome 2026.12.2, sin errores. Usa el 45 % del espacio de la placa.
 
 ## Qué no se probó
