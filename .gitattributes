@@ -1,0 +1,4 @@
+# Mismos bytes en cualquier sistema: la versión de la copia sin conexión se calcula con ellos
+* text=auto eol=lf
+*.png binary
+*.bin binary
