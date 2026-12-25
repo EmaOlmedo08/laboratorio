@@ -110,3 +110,14 @@ dialog{max-height:92dvh;overflow-y:auto} dialog .dos{margin-top:16px} dialog .ac
 .guia p{margin-top:10px} .guia a:not(.boton,.salir),main p a{color:inherit;text-underline-offset:4px} .guia svg{display:block;width:100%;height:auto;margin-top:12px;border-radius:8px} .guia table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px} .guia :is(td,th){text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--borde);vertical-align:top;font-weight:400} .guia th{color:var(--suave);font-size:14.5px}
 a.boton{display:grid;place-items:center;text-align:center;text-decoration:none} a.boton.sec{color:var(--texto)}
 .hueco{height:100%;overflow-y:auto}
+
+/* Gavetas: cada lugar es un cajón con su etiqueta en el frente */
+.gaveta{position:relative;margin-top:26px;background:var(--panel);border:1px solid var(--borde);border-radius:4px 4px 10px 10px;padding:18px 12px 4px;box-shadow:0 1px 0 #ffffff14 inset,0 5px 8px #0004}
+.gaveta .lugar,.cuantas+div .gaveta .lugar:first-child{position:absolute;top:-15px;left:12px;margin:0}
+.gaveta.sin{background:none;border-style:dashed;box-shadow:none} .gaveta .lugar.sin{background:var(--fondo)}
+.gaveta .renglones{margin-top:2px}
+.renglones>.con{grid-template-columns:36px 1fr auto;column-gap:10px} .renglones>.con .ico{width:36px;height:36px;grid-row:1/3} .renglones>.con .d{grid-column:2}
+.renglones>.con .c{grid-column:3;grid-row:1/3}
+.arranque{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:12px} .arranque button{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;background:var(--panel);border:1px solid var(--trazo);border-radius:8px;color:var(--texto);font-size:16px;text-align:left} .arranque .ico{width:32px;height:32px;flex:none}
+.compras{margin-top:30px} .compras li.con{display:grid;align-items:center;padding:12px 0;border-bottom:1px solid var(--borde)}
+@media(max-width:330px){.arranque button{padding:6px;gap:6px;font-size:14px} .arranque .ico{width:26px;height:26px} .filtro{font-size:15px}}

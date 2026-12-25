@@ -1,4 +1,5 @@
 // Pantallas: Piezas, Proyectos, Placa y Más. Las cuentas están en datos.js.
+import { icono } from "./pieza.js";
 import * as L from "./datos.js";
 import { h, boton, cuantos, sinTilde, abrirHoja, cerrarHoja, copiarTexto, bajarArchivo } from "./base.js";
 
@@ -61,11 +62,13 @@ function verPiezas() {
     cuenta.textContent = q.length && !l.length ? `Nada con «${busca.trim()}».` : cuantos(l.length, "pieza", "piezas");
     // Como están guardadas: una etiqueta por caja o cajón, y al final lo que todavía no tiene lugar.
     const cajas = new Map(); for (const x of l) { const k = L.igual(x.p.lugar); cajas.set(k, [...(cajas.get(k) || []), x]); }
-    const fila = ({ p, r, pocas }) => h("button", { type: "button", on: { click: () => ir(`pieza/${p.id}`) } }, h("span", { class: "n" }, p.nombre), h("span", { class: "d" }, p.tipo || "Sin tipo"),
+    const fila = ({ p, r, pocas }) => h("button", { type: "button", class: "con", on: { click: () => ir(`pieza/${p.id}`) } }, icono(p), h("span", { class: "n" }, p.nombre), h("span", { class: "d" }, p.tipo || "Sin tipo"),
       h("span", { class: "c" + (pocas || r.faltan ? " pocas" : "") }, String(r.hay), h("small", {}, r.faltan ? falta(r.faltan) : pocas ? "quedan pocas" : r.libres < r.hay ? `${r.libres} ${r.libres === 1 ? "libre" : "libres"}` : "")));
-    lugar.replaceChildren(...[...cajas].sort(([a], [b]) => !a - !b || a.localeCompare(b, "es", { numeric: true })).flatMap(([k, xs]) => [h("h2", { class: k ? "lugar" : "lugar sin" }, xs[0].p.lugar || "Sin lugar"), h("div", { class: "renglones" }, xs.map(fila))]));
+    lugar.replaceChildren(...[...cajas].sort(([a], [b]) => !a - !b || a.localeCompare(b, "es", { numeric: true })).map(([k, xs]) => h("section", { class: "gaveta" + (k ? "" : " sin") }, h("h2", { class: k ? "lugar" : "lugar sin" }, xs[0].p.lugar || "Sin lugar"), h("div", { class: "renglones" }, xs.map(fila)))));
   };
-  if (!todas.length) return { main: [h("h1", {}, "Tus piezas"), h("p", { style: "margin-top:12px" }, "Todavía no cargaste ninguna. Empezá por lo que tenés más a mano: con 10 por día, en dos semanas está todo."), h("p", { class: "suave", style: "margin-top:12px" }, "¿Ya tenías una copia? Traela desde Más.")], footer: boton("Agregar una pieza", () => editarPieza()) };
+  if (!todas.length) return { main: [h("h1", {}, "Tus piezas"), h("p", { style: "margin-top:12px" }, "Empezá por una sola caja. Pegale una etiqueta que diga «Caja 1» y cargá lo que tiene adentro. Con 10 piezas por día, en dos semanas está todo."),
+      h("section", { class: "gaveta sin" }, h("h2", { class: "lugar" }, "Caja 1"), h("p", { class: "suave", style: "margin:4px 0 10px" }, "¿Qué hay adentro?"), h("div", { class: "arranque" }, [["Resistencia"], ["LED"], ["Cable"], ["Sensor"], ["Placa ESP32", "Placa"], ["Módulo relé", "Relé"]].map(([t, tipo = t]) => h("button", { type: "button", on: { click: () => editarPieza({ nombre: t + " ", tipo, lugar: "Caja 1" }) } }, icono({ nombre: t, tipo: "" }), h("span", {}, t))))),
+      h("p", { class: "suave", style: "margin-top:16px" }, "¿Ya tenías una copia? Traela desde Más.")], footer: boton("Agregar una pieza", () => editarPieza()) };
   const b = h("input", { type: "search", "aria-label": "Buscar una pieza", placeholder: "Buscar: sensor, caja 2, 330", on: { input: () => { busca = b.value; dibujar(); } } }); b.value = busca; dibujar();
   return { main: [h("h1", { style: "margin-bottom:14px" }, "Tus piezas"), b, atender.length > 0 && h("div", { class: "filtros" }, [["todas", "Todas"], ["faltan", `Para reponer: ${atender.length}`]].map(([k, t]) => boton(t, () => { filtro = k; pintar(true); }, "filtro", { "aria-pressed": String(filtro === k) }))), cuenta, lugar], footer: boton("Agregar una pieza", () => editarPieza()) };
 }
@@ -98,7 +101,13 @@ const estadoDe = (id) => { const l = L.lista(d(), id), f = l.reduce((n, x) => n 
 function verProyectos() {
   const l = L.proyectos(d());
   return { main: [h("h1", {}, "Tus proyectos"), !l.length && h("p", { style: "margin-top:12px" }, "Un proyecto reserva las piezas que necesita y te dice cuáles faltan."),
-      h("div", { class: "renglones" }, l.map((p) => { const [t, c] = estadoDe(p.id), n = L.lista(d(), p.id).length; return h("button", { type: "button", on: { click: () => ir(`proyecto/${p.id}`) } }, h("span", { class: "n" }, p.nombre), h("span", { class: "d" }, cuantos(n, "tipo de pieza", "tipos de pieza")), h("span", { class: "c", style: "font-size:17px" }, p.terminado ? h("span", { class: "suave" }, "Terminado") : h("span", { class: c }, t))); }))], footer: boton("Crear un proyecto", () => editarProyecto()) };
+      h("div", { class: "renglones" }, l.map((p) => { const [t, c] = estadoDe(p.id), n = L.lista(d(), p.id).length; return h("button", { type: "button", on: { click: () => ir(`proyecto/${p.id}`) } }, h("span", { class: "n" }, p.nombre), h("span", { class: "d" }, cuantos(n, "tipo de pieza", "tipos de pieza")), h("span", { class: "c", style: "font-size:17px" }, p.terminado ? h("span", { class: "suave" }, "Terminado") : h("span", { class: c }, t))); })), paraComprar()], footer: boton("Crear un proyecto", () => editarProyecto()) };
+}
+/** Lo que falta entre todos los proyectos, más lo que está por debajo del mínimo. */
+function paraComprar() {
+  const c = L.compras(d()); if (!c.length) return L.proyectos(d()).length > 0 && h("p", { class: "suave", style: "margin-top:22px" }, "No falta comprar nada.");
+  return h("section", { class: "compras" }, h("h2", {}, "Para comprar"), h("ul", { class: "renglones", style: "margin-top:0" }, c.map((x) => h("li", { class: "con" }, icono(x.pieza), h("span", { class: "n" }, x.pieza.nombre), h("span", { class: "d" }, x.faltan ? "Lo pide un proyecto" : "Quedan pocas"), h("span", { class: "c" }, String(x.comprar))))),
+    h("div", { class: "enlaces" }, copiador("Copiar la lista", () => c.map((x) => `- ${x.comprar} × ${x.pieza.nombre}`).join("\n"))));
 }
 function editarProyecto(p) {
   const nombre = campo("Nombre", p?.nombre, { placeholder: "Semáforo con pulsador" }), nota = campo("Qué tiene que hacer", p?.nota, { placeholder: "Sirve también para contárselo a la IA" }, "textarea");
@@ -120,7 +129,7 @@ function verProyecto(id) {
   return { main: [h("div", { class: "barra" }, boton("Volver", () => ir("proyectos"), "salir"), h("span", { style: "flex:1" }), boton("Editar", () => editarProyecto(p), "salir", { style: "padding:0" })), h("h1", {}, p.nombre), p.nota && h("p", { class: "suave", style: "margin-top:8px;white-space:pre-wrap" }, p.nota), aviso && h("p", { class: "aviso", role: "status" }, aviso),
       p.terminado ? h("p", { class: "aviso" }, "Está terminado: ya no reserva piezas.", boton("Volver a abrirlo", () => terminar(false), "enlace")) : null,
       h("h2", {}, !l.length ? "Piezas" : p.terminado ? "Piezas" : faltan.length ? `Le ${faltan.length === 1 ? "falta 1 tipo" : `faltan ${faltan.length} tipos`} de pieza` : hay ? "Está todo para armarlo" : "Ya tiene todas las piezas puestas"),
-      l.length ? h("div", { class: "renglones", style: "margin-top:0" }, l.map((x) => h("button", { type: "button", on: { click: () => cambiarN(x) } }, h("span", { class: "n" }, x.pieza.nombre), h("span", { class: "d" }, p.terminado ? `${x.usadas} puestas` : detalle(x)), h("span", { class: "c" + (x.faltan ? " pocas" : "") }, String(x.n), h("small", {}, x.faltan ? falta(x.faltan) : ""))))) : h("p", { class: "suave" }, "Sumá lo que lleva. Lo que tengas libre queda reservado."),
+      l.length ? h("div", { class: "renglones", style: "margin-top:0" }, l.map((x) => h("button", { type: "button", class: "con", on: { click: () => cambiarN(x) } }, icono(x.pieza), h("span", { class: "n" }, x.pieza.nombre), h("span", { class: "d" }, p.terminado ? `${x.usadas} puestas` : detalle(x)), h("span", { class: "c" + (x.faltan ? " pocas" : "") }, `${x.n - (x.faltan || 0)} de ${x.n}`, h("small", {}, x.faltan ? falta(x.faltan) : ""))))) : h("p", { class: "suave" }, "Sumá lo que lleva. Lo que tengas libre queda reservado."),
       !p.terminado && boton("Sumar una pieza", () => sumarAProyecto(id), "boton sec", { style: "margin-top:16px" }),
       h("div", { class: "enlaces" }, faltan.length > 0 && copiador("Copiar lo que falta", () => `Para ${p.nombre}:\n${faltan.map((x) => `- ${x.faltan} × ${x.pieza.nombre}`).join("\n")}`), boton("Preguntarle a la IA", () => preguntar(id), "enlace")),
       h("div", { class: "aparte enlaces" }, !p.terminado && l.length > 0 && boton("Darlo por terminado", () => formulario("¿Terminado?", h("p", {}, hay ? "Las piezas reservadas que no anotaste como puestas quedan libres." : "Deja de reservar piezas. Lo podés volver a abrir."), [cancelar, ["Terminado", () => { cerrarHoja(); terminar(true); }]]), "enlace"),
@@ -145,10 +154,9 @@ function preguntar(proyecto) {
   abrirHoja("Preguntarle a la IA", h("p", { class: "chico suave" }, "Se copia tu pregunta junto con lo que hay en el inventario. Pegalo en Gemini. La IA no puede cambiar nada acá."), q, h("div", { class: "dos" }, boton("Cerrar", cerrarHoja, "boton sec"), copiador("Copiar", async () => L.consulta(d(), await instrucciones(), q.value, proyecto), "boton")));
 }
 function verMas() {
-  const c = L.compras(d()), n = L.piezas(d()).length, archivo = h("input", { type: "file", hidden: true, on: { change: () => archivo.files[0] && traer(archivo.files[0]) } });
+  const n = L.piezas(d()).length, archivo = h("input", { type: "file", hidden: true, on: { change: () => archivo.files[0] && traer(archivo.files[0]) } });
   return { main: [h("h1", {}, "Más"), aviso && h("p", { class: "aviso", role: "status" }, aviso),
     h("h2", {}, "Preguntarle a la IA"), h("p", { class: "chico suave", style: "margin-bottom:12px" }, "Con lo que tenés cargado, para que no te proponga piezas que no hay."), boton("Armar la pregunta", () => preguntar(), "boton sec"),
-    h("div", { class: "aparte" }, h("h2", { style: "margin-top:0" }, "Para comprar"), c.length ? [h("ul", { class: "historia" }, c.map((x) => h("li", {}, h("b", {}, String(x.comprar)), h("span", {}, x.pieza.nombre), h("span", {}, x.faltan ? "proyecto" : "reponer")))), h("div", { class: "enlaces" }, copiador("Copiar la lista", () => c.map((x) => `- ${x.comprar} × ${x.pieza.nombre}`).join("\n")))] : h("p", { class: "suave" }, "Por ahora, nada.")),
     h("div", { class: "aparte" }, h("h2", { style: "margin-top:0" }, "Copia de seguridad"), h("p", { class: "chico suave", style: "margin-bottom:12px" }, d().ultimaCopia ? `La última es del ${new Date(d().ultimaCopia).toLocaleDateString("es-AR")}.` : "El inventario vive solo en este teléfono. Guardá una copia por semana, por ejemplo en Drive.", protegido === false ? " El teléfono podría borrarlo si se queda sin espacio." : ""),
       h("div", { class: "dos" }, boton("Guardar copia", guardarCopia, "boton sec"), boton("Traer copia", () => archivo.click(), "boton sec")), archivo, n > 0 && h("div", { class: "enlaces" }, boton("Bajar una planilla (CSV)", () => { bajarArchivo(`inventario-${hoy()}.csv`, L.csv(d()), "text/csv"); aviso = "La planilla quedó en Descargas."; pintar(); }, "enlace"))),
     h("div", { class: "aparte" }, boton("Borrar todo", () => abrirHoja("¿Borrar todo?", h("p", {}, "Se borran piezas, proyectos y movimientos de este teléfono. Si no guardaste una copia, no se recupera."), h("div", { class: "dos" }, boton("Borrar", () => { datos.d = L.vacio(); datos.guardar(); aviso = "Se borró todo."; cerrarHoja(); pintar(); }, "boton sec"), boton("Cancelar", cerrarHoja))), "enlace"))] };

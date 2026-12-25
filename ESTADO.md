@@ -1,9 +1,10 @@
 # Estado
 
-**Al 24/12/2026.** La app está completa y probada en Chrome con pantalla de celular (360 px). El programa de la placa compila. Todavía no se probó nada en una placa real.
+**Al 24/12/2026.** La app está completa y probada en Chrome con pantalla de celular (360 y 288 px). El programa de la placa compila. Todavía no se probó nada en una placa real.
 
 ## Qué anda
-- **Inventario:** cargar, buscar, movimientos, reservar para proyectos, qué falta, lista de compras, copia, planilla CSV y consulta para pegar en Gemini. Comprobado sin conexión, con el servidor apagado.
+- **Inventario:** cargar, buscar, movimientos, reservar para proyectos, qué falta, lista de compras (en Proyectos), copia, planilla CSV y consulta para pegar en Gemini. Comprobado sin conexión, con el servidor apagado.
+- **Las piezas se ven por caja,** con un dibujo que sale del nombre: una resistencia de 330 Ω muestra sus bandas de color. Si el valor no se entiende, no dibuja bandas. Sin piezas cargadas, la pantalla propone empezar por una sola caja.
 - **Guías** de armado y de prueba de relé, que se leen sin internet. La de armado la siguieron en el papel dos IA en el lugar de un principiante, y se corrigió después de cada una. Falta que la siga una persona.
 - **Programa** `placa/primer-programa.yaml`: compila con ESPHome 2026.12.2, sin errores. Usa el 45 % del espacio de la placa.
 

@@ -1,6 +1,6 @@
 // Copia sin conexión. VERSION y ARCHIVOS los escribe herramientas/sellar.mjs: no se editan a mano.
-const VERSION = "e6dbc4941f";
-const ARCHIVOS = ["./","index.html","cargar.html","estilo.css","manifest.webmanifest","docs/para-gemini.md","js/app.js","js/base.js","js/cargar.js","js/datos.js","guias/armar-la-placa.html","guias/probar-un-rele.html","iconos/icono-192.png","iconos/icono-512.png","iconos/icono-lleno-512.png"];
+const VERSION = "ade93957d7";
+const ARCHIVOS = ["./","index.html","cargar.html","estilo.css","manifest.webmanifest","docs/para-gemini.md","js/app.js","js/base.js","js/cargar.js","js/datos.js","js/pieza.js","guias/armar-la-placa.html","guias/probar-un-rele.html","iconos/icono-192.png","iconos/icono-512.png","iconos/icono-lleno-512.png"];
 const PREFIJO = "laboratorio-", CACHE = PREFIJO + VERSION;
 
 self.addEventListener("install", (ev) => ev.waitUntil(

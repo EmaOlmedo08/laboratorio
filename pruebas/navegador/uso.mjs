@@ -9,7 +9,7 @@ const PIEZAS = [["ESP32 DevKit WROOM-32", 2, "Placa", "Caja 1"], ["Sensor de tem
 /** Una parte: su propia copia de la app, su servidor y su Chrome, para que ninguna dependa de otra. */
 async function parte(nombre, hacer) {
   const copia = fs.mkdtempSync(path.join(os.tmpdir(), "app-copia-")); fs.cpSync(raiz, copia, { recursive: true, filter: (f) => !/[\\/](\.git|placa|node_modules)([\\/]|$)/.test(f) });
-  let s = await servidor(copia), n = 0; const c = await chrome({ fotos }), hechos = [];
+  let s = await servidor(copia), n = 0; const c = await chrome({ fotos, ancho: Number(process.env.ANCHO || 360) }), hechos = [];
   const u = {
     copia, c, paso: (t) => hechos.push(t), get s() { return s; }, async volverAServir() { s = await servidor(copia, s.puerto); },
     abrir: (x = "") => c.pestana(s.url + x), datos: (t) => t.ver("JSON.parse(localStorage.getItem('laboratorio:datos')||'null')"),
@@ -40,7 +40,7 @@ const PARTES = {
     for (const [p, n] of [["Tira LED 12 V (metros)", 2], ["Módulo relé 5 V con optoacoplador", 1], ["Fuente 12 V 2 A", 1], ["ESP32 DevKit WROOM-32", 1]]) { await t.tocar("Sumar una pieza"); await t.escribir("dialog input[type=search]", p); await u.cuantas(t, n); if (n === 2) await u.mirar(t, "sumar"); await t.tocar("Sumar"); }
     assert.match(await t.texto(), /Le falta 1 tipo de pieza/); await u.mirar(t, "falta"); u.paso("el proyecto reserva lo que hay y dice qué falta, también algo que no estaba cargado");
     await t.tocar("Proyectos"); await t.tocar("Crear un proyecto"); await u.campo(t, "Nombre", "Riego"); await t.tocar("Guardar"); await t.tocar("Sumar una pieza"); await t.escribir("dialog input[type=search]", "Módulo relé 5 V con optoacoplador"); await t.tocar("Sumar"); assert.match(await t.texto(), /falta/i); u.paso("lo reservado para un proyecto no se cuenta para otro");
-    await t.tocar("Más"); assert.match(await t.texto(), /Fuente 12 V 2 A/); await u.mirar(t, "mas"); await t.tocar("Proyectos"); await u.mirar(t, "proyectos"); await u.fila(t, "Luz de escritorio"); await t.tocar("Ya las puse: descontarlas"); await u.mirar(t, "descontar"); await t.tocar("Descontar");
+    await t.tocar("Más"); await u.mirar(t, "mas"); await t.tocar("Proyectos"); assert.match(await t.texto(), /Para comprar[\s\S]*Fuente 12 V 2 A/); await u.mirar(t, "proyectos"); await u.fila(t, "Luz de escritorio"); await t.tocar("Ya las puse: descontarlas"); await u.mirar(t, "descontar"); await t.tocar("Descontar");
     const d = await u.datos(t); assert.equal(hay(d, "Tira LED 12 V (metros)"), 3); assert.equal(hay(d, "Módulo relé 5 V con optoacoplador"), 0); u.paso("al armarlo, las piezas salen del inventario");
     await t.ver(`(()=>{window.__c="";navigator.clipboard.writeText=async x=>{window.__c=x}})()`); await t.tocar("Preguntarle a la IA"); await t.escribir("dialog textarea", "¿Cómo lo conecto?"); await u.mirar(t, "preguntar"); await t.tocar("Copiar"); const c = await t.ver("window.__c"); assert.match(c, /^Sos un técnico/); assert.match(c, /LED rojo 5 mm: 20 en total, 20 libres/); assert.match(c, /Luz de escritorio/); assert.match(c, /Fuente 12 V 2 A: lleva 1, faltan 1/); assert(c.endsWith("¿Cómo lo conecto?")); u.paso("la consulta para la IA lleva el inventario, el proyecto y la pregunta");
   },
