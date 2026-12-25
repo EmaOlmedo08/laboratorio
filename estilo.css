@@ -1,10 +1,13 @@
+/* La letra de los rótulos viaja con la app: se ve igual en cualquier teléfono y sin conexión */
+@font-face{font-family:"Barlow Semi Condensed";font-weight:400;font-display:swap;src:url(letras/barlow-400.woff) format("woff")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(letras/barlow-600.woff) format("woff")}
 :root{
   --fondo:#1e2b28; --panel:#293935; --panel2:#33463f; --borde:#4c625a; --trazo:#7a9087;
   --texto:#eeeadf; --suave:#b3c1ba;
   --chapa:#dcdbd1; --chapa2:#c4c4b8; --tinta:#1b2623; --tinta2:#465450;
   --marcha:#1f7f4a; --marcha2:#155f36;
   --bien:#97dbab; --aviso:#f3c66b; --mal:#ffa686; --malfondo:#51302a;
-  --rotulo:"Bahnschrift","sans-serif-condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --rotulo:"Barlow Semi Condensed","sans-serif-condensed","Roboto Condensed","Arial Narrow",sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}

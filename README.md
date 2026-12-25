@@ -44,6 +44,7 @@ No hay nada que instalar aparte de [Node](https://nodejs.org) 22 o más nuevo. L
 - `js/datos.js`: las cuentas del inventario, las copias y las salidas. Sin pantalla.
 - `js/app.js` y `js/base.js`: las pantallas.
 - `cargar.html`, `js/cargar.js` y `cargador/`: la carga por cable. `cargador/` es [ESP Web Tools](https://esphome.github.io/esp-web-tools/) 10.5.2 sin cambios, con su licencia Apache 2.0.
+- `letras/`: Barlow Semi Condensed 1.408, normal y seminegrita, para títulos, botones y números. Sale de [Google Fonts](https://github.com/google/fonts/tree/main/ofl/barlowsemicondensed) y está recortada con fontTools a las letras latinas y los símbolos técnicos; lo que falte sale con la letra del teléfono. Licencia libre OFL, en `letras/OFL.txt`.
 
 ## Publicarla
 En GitHub: Settings → Pages → «Deploy from a branch» → `main`, carpeta `/ (root)`. La dirección queda atada al inventario guardado: si cambia, hay que pasar la copia a mano.
