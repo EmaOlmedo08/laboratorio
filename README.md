@@ -19,8 +19,6 @@ Todo es de baja tensión. Acá no hay nada para conectar a 220 V.
 
 El inventario queda solo en ese teléfono. Guardá una copia por semana desde Más.
 
-¿Da error 404? Falta prender la página, una sola vez: [entrá acá](https://github.com/EmaOlmedo08/laboratorio/settings/pages#pages-source-label) desde Chrome con tu cuenta abierta, tocá «None», elegí *main* y tocá «Save». Tarda unos minutos.
-
 ## ¿Qué querés hacer?
 | | |
 |---|---|

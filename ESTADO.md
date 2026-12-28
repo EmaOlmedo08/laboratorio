@@ -1,6 +1,6 @@
 # Estado
 
-**Al 26/12/2026.** La app está completa y probada en Chrome con pantalla de celular (360 y 288 px). Ya está en GitHub; falta activar la página (Settings → Pages) e instalarla. El programa de la placa compila. Todavía no se probó nada en una placa real.
+**Al 28/12/2026.** La app está completa y probada en Chrome con pantalla de celular (360 y 288 px). Está publicada en https://emaolmedo08.github.io/laboratorio/ y ahí se comprobó, también sin internet. Falta instalarla en un celular de verdad. El programa de la placa compila. Todavía no se probó nada en una placa real.
 
 ## Qué anda
 - **Inventario:** cargar, buscar, movimientos, reservar para proyectos, qué falta, lista de compras (en Proyectos), copia, planilla CSV y consulta para pegar en Gemini. Comprobado sin conexión, con el servidor apagado.
@@ -17,7 +17,7 @@
 - Cambiar la app desde el celular con Antigravity: los pasos de [docs/cambiar-con-ia.md](docs/cambiar-con-ia.md) salen de su guía oficial, no de una prueba.
 
 ## Qué sigue
-1. Activar la página, instalar la app y cargar las primeras 10 piezas.
+1. Instalar la app y cargar las primeras 10 piezas.
 2. Con la placa: cargarle el programa y prender el LED desde el celular. Anotar acá qué placa es, qué pasó y cuánto tardó en apagarse sola.
 3. Después, el relé con las tres pruebas de la guía.
 4. A las dos semanas, ver si el inventario se usa. Si no se usa, se saca.
