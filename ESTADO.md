@@ -16,6 +16,8 @@
 - La app en un celular real.
 - Cambiar la app desde el celular con Antigravity: los pasos de [docs/cambiar-con-ia.md](docs/cambiar-con-ia.md) salen de su guía oficial, no de una prueba.
 
+Desde el 28/12/2026 la app ofrece instalarse con un botón, el enlace se comparte con título e imagen, y el tilde verde de GitHub comprueba que la app abre, se usa y anda sin internet (`pruebas/navegador/abre.mjs`). El botón se probó en Chrome de computadora, no en un celular.
+
 ## Qué sigue
 1. Instalar la app y cargar las primeras 10 piezas.
 2. Con la placa: cargarle el programa y prender el LED desde el celular. Anotar acá qué placa es, qué pasó y cuánto tardó en apagarse sola.

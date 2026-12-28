@@ -14,7 +14,7 @@ Todo es de baja tensión. Acá no hay nada para conectar a 220 V.
 
 ## Instalarla
 1. Abrí [la app](https://emaolmedo08.github.io/laboratorio/) en Chrome, con internet.
-2. Tocá los tres puntitos de Chrome → «Agregar a la pantalla principal» → «Instalar».
+2. Tocá «Instalar», en la primera pantalla. Si Chrome todavía no lo ofrece, la app te muestra cómo hacerlo.
 3. Empezá por una sola caja, unas 10 piezas.
 
 El inventario queda solo en ese teléfono. Guardá una copia por semana desde Más.

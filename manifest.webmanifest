@@ -10,6 +10,7 @@
  "orientation": "portrait",
  "background_color": "#1e2b28",
  "theme_color": "#293935",
+ "related_applications": [{ "platform": "webapp", "url": "https://emaolmedo08.github.io/laboratorio/manifest.webmanifest", "id": "https://emaolmedo08.github.io/laboratorio/" }],
  "icons": [
   { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
   { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

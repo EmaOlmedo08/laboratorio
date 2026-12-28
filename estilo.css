@@ -55,6 +55,9 @@ dl.datos dd{font-family:var(--rotulo);font-size:19px;font-weight:600;text-align:
 .enlace.oscuro{color:var(--tinta2);text-decoration-color:var(--tinta2);min-height:44px;margin:-11px 0;padding:0 0 0 14px}
 .aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:14px;border-left:3px solid var(--aviso);background:var(--panel);border-radius:0 6px 6px 0;padding:8px 12px;margin-top:14px;font-size:15.5px;line-height:1.4}
 .aviso .enlace{color:var(--texto);text-decoration-color:var(--suave)}
+.aviso.instalar{flex-wrap:nowrap;margin:0 0 16px;border-left-color:var(--bien)}
+.aviso .boton{width:auto;flex:none;min-height:44px;padding:0 18px;font-size:17px}
+.comoinstalar{list-style:decimal;padding-left:22px;display:grid;gap:8px}
 
 .barra{display:flex;align-items:center;gap:12px}
 .barra .salir,a.salir{background:none;border:0;min-height:44px;padding:0 10px 0 0;color:var(--suave);font-family:var(--rotulo);font-size:17px}

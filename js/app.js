@@ -2,6 +2,7 @@
 import { icono } from "./pieza.js";
 import * as L from "./datos.js";
 import { h, boton, cuantos, sinTilde, abrirHoja, cerrarHoja, copiarTexto, bajarArchivo } from "./base.js";
+import { avisoInstalar, cuidarInstalacion } from "./instalar.js";
 
 const app = document.getElementById("app"), datos = new L.Datos(localStorage), d = () => datos.d;
 let ruta = [], busca = "", filtro = "todas", aviso = "", nuevaVersion = null, protegido = null;
@@ -19,7 +20,7 @@ function mostrar() {
 addEventListener("hashchange", () => { aviso = ""; mostrar(); });
 function pintar(mismoLugar) {
   const y = mismoLugar ? app.querySelector("main")?.scrollTop : 0, v = VISTAS[ruta[0]](ruta[1]);
-  const main = h("main", { tabindex: "-1" }, datos.error && h("p", { class: "peligro", role: "alert" }, datos.error), nuevaVersion && h("div", { class: "aviso", style: "margin:0 0 14px" }, h("span", {}, "Hay una versión nueva de la app."), boton("Actualizar", actualizar, "enlace")), v.main);
+  const main = h("main", { tabindex: "-1" }, datos.error && h("p", { class: "peligro", role: "alert" }, datos.error), nuevaVersion && h("div", { class: "aviso", style: "margin:0 0 14px" }, h("span", {}, "Hay una versión nueva de la app."), boton("Actualizar", actualizar, "enlace")), ruta[0] === "piezas" && avisoInstalar(), v.main);
   app.replaceChildren(...[main, v.footer && h("footer", {}, v.footer), h("nav", { "aria-label": "Pantallas" }, PESTANAS.map(([id, t]) => boton(t, () => ir(id), "", { "aria-current": (MADRE[ruta[0]] || ruta[0]) === id && "page" })))].filter(Boolean));
   if (mismoLugar) main.scrollTop = y; else main.focus({ preventScroll: true });
 }
@@ -180,4 +181,4 @@ async function sinConexion() {
   mirar(); r.addEventListener("updatefound", () => r.installing?.addEventListener("statechange", mirar)); document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update().catch(() => {}); });
 }
 if (L.piezas(d()).length) cuidar();
-mostrar(); sinConexion().catch((x) => console.warn("sin copia para usar sin internet:", x));
+mostrar(); cuidarInstalacion("laboratorio", "M.E.W.A. Lab", () => { if (ruta[0] === "piezas") pintar(true); }); sinConexion().catch((x) => console.warn("sin copia para usar sin internet:", x));
