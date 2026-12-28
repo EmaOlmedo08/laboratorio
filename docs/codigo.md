@@ -12,6 +12,8 @@ No hay nada que instalar aparte de [Node](https://nodejs.org) 22 o más nuevo. L
 | Comprobar que abre, se usa y anda sin conexión | `node pruebas/navegador/abre.mjs` (menos de medio minuto) |
 | Probar el botón «Instalar» en todas sus situaciones | `node pruebas/navegador/instalar.mjs` |
 | Usarla de punta a punta en pantalla de celular y sin conexión | `node pruebas/navegador/uso.mjs` (varios minutos; con `uso.mjs fotos parte1,parte2` guarda capturas y corre solo esas partes) |
+| Ver qué pasa al cortar cada cable de la práctica | `node herramientas/demostrar.mjs` |
+| Rehacer las imágenes de GitHub y de WhatsApp | `node herramientas/imagenes.mjs`, si cambió el aspecto |
 | Dejar lista la versión para publicar | `node herramientas/sellar.mjs` |
 
 Las pruebas en navegador aceptan `TEMA=light` o `TEMA=dark` y `ANCHO=288`: el aspecto se comprueba de día, de noche y en un teléfono con la letra grande.
@@ -26,6 +28,8 @@ Cada pull request y cada cambio en `main` corren solos `node --test` y `abre.mjs
 - `js/datos.js`: las cuentas del inventario, las copias y las salidas. Sin pantalla.
 - `js/app.js` y `js/base.js`: las pantallas.
 - `cargar.html`, `js/cargar.js` y `cargador/`: la carga por cable. `cargador/` es [ESP Web Tools](https://esphome.github.io/esp-web-tools/) 10.5.2 sin cambios, con su licencia Apache 2.0.
+- `practicas/arranque.js`: la práctica como datos: piezas, cables, pasos, diagnóstico y regla. Otra práctica sería otro archivo.
+- `js/circuito.js`: la calculadora que arma el circuito agujero por agujero. `js/protoboard.js` lo dibuja y `js/banco.js` son sus pantallas.
 - `js/pieza.js`: el dibujo de cada pieza, que sale de su nombre.
 - `guias/`: armar la placa y probar un relé, se leen sin internet.
 - `placa/`: el programa de la ESP32 y cómo compilarlo.
