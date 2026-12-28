@@ -5,9 +5,11 @@ export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const RUTAS = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", "/usr/bin/google-chrome", "/usr/bin/chromium", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"];
 
 /** Levanta herramientas/servidor.mjs de la carpeta indicada. apagar() lo mata y confirma que ya no contesta. */
-export async function servidor(carpeta = raiz, puerto = 8200 + Math.floor(Math.random() * 700)) {
-  const p = spawn(process.execPath, [path.join(carpeta, "herramientas/servidor.mjs"), String(puerto)], { stdio: ["ignore", "pipe", "inherit"] });
-  await new Promise((ok) => p.stdout.once("data", ok));
+export async function servidor(carpeta = raiz, fijo) {
+  const puerto = fijo || 8200 + Math.floor(Math.random() * 700);
+  const p = spawn(process.execPath, [path.join(carpeta, "herramientas/servidor.mjs"), String(puerto)], { stdio: ["ignore", "pipe", "ignore"] });
+  const anda = await new Promise((ok) => { p.stdout.once("data", () => ok(true)); p.once("exit", () => ok(false)); });
+  if (!anda) { if (fijo) throw Error(`el puerto ${fijo} está ocupado`); return servidor(carpeta); } // otra prueba sorteó el mismo puerto: se prueba con otro
   const url = `http://localhost:${puerto}/`;
   return { url, puerto, async apagar() { p.kill(); await new Promise((ok) => (p.exitCode !== null || p.signalCode ? ok() : p.once("exit", ok))); try { await fetch(url); throw Error("sigue contestando"); } catch (x) { if (x.message === "sigue contestando") throw x; } } };
 }
@@ -25,6 +27,7 @@ export async function chrome({ ancho = 360, alto = 740, fotos } = {}) {
     if (m.method === "Runtime.consoleAPICalled" && ["error", "warning"].includes(m.params.type)) errores.push(m.params.args.map((a) => a.value ?? a.description).join(" "));
   });
   const enviar = (method, params = {}, sessionId) => new Promise((ok, no) => { pend.set(++n, { ok, no }); ws.send(JSON.stringify({ id: n, method, params, sessionId })); });
+  ws.addEventListener("close", () => { for (const { no } of pend.values()) no(Error("Chrome se cerró")); pend.clear(); });
   await enviar("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: bajadas });
   const control = { errores, perfil, bajadas, /** milisegundos que se adelanta el reloj de las pestañas nuevas */ reloj: 0 };
   async function pestana(url) {
@@ -36,7 +39,7 @@ export async function chrome({ ancho = 360, alto = 740, fotos } = {}) {
       enviar: S,
       async ver(js) { const r = await S("Runtime.evaluate", { expression: js, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; },
       async abrir(u) { await S("Page.navigate", { url: u }); await t.hasta("document.readyState==='complete' && !document.body.innerText.includes('Abriendo…')"); await espera(450); },
-      async hasta(js, ms = 8000) { const fin = Date.now() + ms; for (;;) { try { if (await t.ver(js)) return; } catch { /* todavía cargando */ } if (Date.now() > fin) throw Error(`No pasó a tiempo: ${js}`); await espera(60); } },
+      async hasta(js, ms = Number(process.env.ESPERA || 8000)) { const fin = Date.now() + ms; for (;;) { try { if (await t.ver(js)) return; } catch { /* todavía cargando */ } if (Date.now() > fin) throw Error(`No pasó a tiempo: ${js}`); await espera(60); } },
       /** Toca con el dedo un botón por su texto (o por selector con «css:»), como lo haría una persona. */
       async tocar(que, cual = 0) {
         const buscar = que.startsWith("css:") ? `[...document.querySelectorAll(${JSON.stringify(que.slice(4))})]` : `[...document.querySelectorAll("button,summary,a")].filter(b=>(b.getAttribute("aria-label")||b.innerText).trim()===${JSON.stringify(que)})`;
@@ -60,5 +63,5 @@ export async function chrome({ ancho = 360, alto = 740, fotos } = {}) {
     };
     if (url) await t.abrir(url); return t;
   }
-  return Object.assign(control, { pestana, async cerrar() { try { await enviar("Browser.close"); } catch { p.kill(); } await new Promise((ok) => (p.exitCode !== null ? ok() : p.once("exit", ok))); await espera(300); try { fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* lo limpia el sistema */ } } });
+  return Object.assign(control, { pestana, async cerrar() { const fin = new Promise((ok) => (p.exitCode !== null || p.signalCode ? ok() : p.once("exit", ok))), tope = setTimeout(() => p.kill(), 5000); enviar("Browser.close").catch(() => {}); await fin; clearTimeout(tope); /* a veces se cierra sin contestar: se espera a que termine, no a la respuesta */ await espera(300); try { fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* lo limpia el sistema */ } } });
 }

@@ -1,4 +1,5 @@
-# Corre las pruebas rápidas en cada propuesta y en cada cambio publicado: el tilde verde de GitHub sale de acá.
+# En cada propuesta y en cada cambio publicado: las pruebas rápidas y la app abierta y usada en Chrome.
+# El tilde verde de GitHub sale de acá: verde quiere decir que la app anda.
 name: Pruebas
 on:
   pull_request:
@@ -18,4 +19,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node --test
+      - name: Pruebas rápidas
+        run: node --test
+      - name: Abrir la app y usarla, también sin internet
+        run: node pruebas/navegador/abre.mjs
+        env:
+          ESPERA: 20000 # la máquina de GitHub puede ser lenta: más paciencia, no menos control

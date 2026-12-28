@@ -9,12 +9,13 @@ No hay nada que instalar aparte de [Node](https://nodejs.org) 22 o más nuevo. L
 |---|---|
 | Verla en la PC | `node herramientas/servidor.mjs` y abrir http://localhost:8123 |
 | Pruebas rápidas | `node --test` |
+| Comprobar que abre, se usa y anda sin conexión | `node pruebas/navegador/abre.mjs` (menos de medio minuto) |
 | Usarla de punta a punta en pantalla de celular y sin conexión | `node pruebas/navegador/uso.mjs` (varios minutos; con `uso.mjs fotos parte1,parte2` guarda capturas y corre solo esas partes) |
 | Dejar lista la versión para publicar | `node herramientas/sellar.mjs` |
 
 **Sellar** recalcula la versión de la copia sin conexión. Si no se hace, los celulares siguen con la anterior; `node --test` avisa.
 
-Cada pull request y cada cambio en `main` corren solos `node --test` en GitHub (`.github/workflows/probar.yml`). La prueba en navegador y compilar la placa no: van a mano.
+Cada pull request y cada cambio en `main` corren solos `node --test` y `abre.mjs` en GitHub (`.github/workflows/probar.yml`): el tilde verde quiere decir que la app abre, se usa y anda sin conexión. El recorrido completo (`uso.mjs`) y compilar la placa no: van a mano.
 
 ## Qué hace cada archivo
 - `js/datos.js`: las cuentas del inventario, las copias y las salidas. Sin pantalla.
