@@ -12,7 +12,7 @@ export const ARRANQUE = {
     { que: "una resistencia de 330 Ω", n: 1, es: /resist.*\b(220|270|330|390|470)\s*(ω|ohms?|r)?(?![\s\d]*[km\d])/ },
     { que: "ocho cables para protoboard", uno: "más cables para protoboard", n: 8, es: /cable|jumper|dupont/, no: /usb|metro/ },
   ],
-  notaPiezas: "Además, el cable USB y un cargador de celular. Si la placa queda fuera de la protoboard, cinco de los cables son macho-hembra. Para la resistencia sirve cualquiera de 220 a 470 Ω.",
+  notaPiezas: "Además, el cable USB y un cargador de celular. Si la placa queda fuera de la protoboard, cinco de los cables son macho-hembra y los demás, macho-macho. El otro pulsador se usa sobre el final. Para la resistencia sirve cualquiera de 220 a 470 Ω.",
 
   // Agujeros: «10i» es la fila 10 a la izquierda del canal y «10d», a la derecha. Los cinco agujeros de cada media fila están unidos por dentro.
   cables: [
