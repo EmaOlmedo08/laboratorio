@@ -13,7 +13,13 @@ const LED = { rojo: "#e5493a", verde: "#3fae62", amarillo: "#e8c51d", azul: "#3f
 export function icono(p) {
   const t = `${p.nombre} ${p.tipo}`.toLowerCase(), r = (x, y, w, h, c, q = 0) => s("rect", { x, y, width: w, height: h, rx: q, fill: c }), l = (d, c = "#8d9a93", w = 2.4) => s("path", { d, stroke: c, "stroke-width": w, fill: "none", "stroke-linecap": "round" });
   let g;
-  if (/resist/.test(t)) { const b = bandas(p.nombre); g = [l("M1 20H39"), r(8, 13, 24, 14, "#d9b98a", 5), b ? b.map((n, i) => r(12 + i * 5, 13, 3, 14, BANDA[n])) : [], b ? r(28, 13, 2, 14, "#b08d3c") : []]; }
+  if (/protoboard/.test(t)) g = [s("rect", { x: 4, y: 8, width: 32, height: 24, rx: 2, fill: "#e9e6da", stroke: "#8d9a93", "stroke-width": 1.5 }), r(4, 19, 32, 2, "#bdb9a8"), [0, 1, 2, 3, 4, 5].map((i) => [11, 15, 24, 28].map((y) => r(7 + i * 5, y, 2, 2, "#5b5f58")))];
+  else if (/pulsador|bot[oó]n/.test(t)) g = [l("M10 6V34M30 6V34"), r(7, 9, 26, 22, "#2b3437", 3), s("circle", { cx: 20, cy: 20, r: 7.5, fill: /rojo|parada/.test(t) ? "#d8402f" : "#3fae62", stroke: "#b9beb5", "stroke-width": 2 })];
+  else if (/tira/.test(t)) g = [s("rect", { x: 2, y: 12, width: 36, height: 16, rx: 2, fill: "#e9e6da", stroke: "#8d9a93", "stroke-width": 1.5 }), [0, 1, 2].map((i) => [r(5 + i * 12, 16, 8, 8, "#f3c66b", 1), r(7 + i * 12, 18, 4, 4, "#fff6d8", 1)])];
+  else if (/fuente|cargador/.test(t)) g = [l("M31 26C38 26 37 35 30 36", "#8d9a93"), r(5, 9, 27, 20, "#39464a", 3), r(9, 13, 13, 5, "#c9d2bd", 1), l("M12 9V4M20 9V4", "#c4a24a", 3), r(26, 14, 3, 3, "#7dffa6", 1)];
+  else if (/mult[ií]metro|t[eé]ster/.test(t)) g = [r(9, 3, 22, 34, "#e0a823", 3), r(12, 6, 16, 9, "#c9d2bd", 1), s("circle", { cx: 20, cy: 24, r: 6, fill: "#2b3437" }), l("M20 24L23 20", "#f2f2ec", 2)];
+  else if (/motor/.test(t)) g = [r(5, 11, 22, 18, "#8fa39a", 3), r(9, 11, 2, 18, "#5f726a"), r(15, 11, 2, 18, "#5f726a"), r(27, 18, 9, 4, "#c9cfc9", 1), r(9, 29, 14, 4, "#39464a", 1)];
+  else if (/resist/.test(t)) { const b = bandas(p.nombre); g = [l("M1 20H39"), r(8, 13, 24, 14, "#d9b98a", 5), b ? b.map((n, i) => r(12 + i * 5, 13, 3, 14, BANDA[n])) : [], b ? r(28, 13, 2, 14, "#b08d3c") : []]; }
   else if (/\bled\b/.test(t) && !/tira/.test(t)) { const c = Object.keys(LED).find((k) => t.includes(k)); g = [l("M16 26V37M24 26V34"), s("path", { d: "M11 26V15a9 9 0 0 1 18 0v11z", fill: LED[c] || "#9fb0a8" }), r(9, 24, 22, 4, LED[c] || "#9fb0a8", 1)]; }
   else if (/cable|dupont/.test(t)) g = [l("M7 30C7 12 20 34 20 20S33 26 33 9", "#e07a1f", 3), r(4, 28, 6, 9, "#1a1a1a", 1), r(30, 3, 6, 9, "#1a1a1a", 1)];
   else if (/esp32|placa|arduino/.test(t)) g = [r(10, 3, 20, 34, "#24557a", 2), r(13, 6, 14, 11, "#b9beb5", 1), [0, 1, 2, 3, 4].map((i) => [r(7, 8 + i * 6, 3, 3, "#c4a24a"), r(30, 8 + i * 6, 3, 3, "#c4a24a")])];

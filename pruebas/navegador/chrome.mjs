@@ -34,7 +34,7 @@ export async function chrome({ ancho = 360, alto = 740, fotos } = {}) {
     const { targetId } = await enviar("Target.createTarget", { url: "about:blank" }), { sessionId } = await enviar("Target.attachToTarget", { targetId, flatten: true }), S = (m, q) => enviar(m, q, sessionId);
     await S("Runtime.enable"); await S("Page.enable");
     if (control.reloj) await S("Page.addScriptToEvaluateOnNewDocument", { source: `{const R=Date;globalThis.Date=class extends R{constructor(...a){a.length?super(...a):super(R.now()+${control.reloj})}static now(){return R.now()+${control.reloj}}}}` });
-    await S("Emulation.setDeviceMetricsOverride", { width: ancho, height: alto, deviceScaleFactor: 2, mobile: true }); await S("Emulation.setTouchEmulationEnabled", { enabled: true });
+    if (process.env.TEMA) await S("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: process.env.TEMA }] }); await S("Emulation.setDeviceMetricsOverride", { width: ancho, height: alto, deviceScaleFactor: 2, mobile: true }); await S("Emulation.setTouchEmulationEnabled", { enabled: true });
     const t = {
       enviar: S,
       async ver(js) { const r = await S("Runtime.evaluate", { expression: js, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; },

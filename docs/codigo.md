@@ -14,6 +14,10 @@ No hay nada que instalar aparte de [Node](https://nodejs.org) 22 o más nuevo. L
 | Usarla de punta a punta en pantalla de celular y sin conexión | `node pruebas/navegador/uso.mjs` (varios minutos; con `uso.mjs fotos parte1,parte2` guarda capturas y corre solo esas partes) |
 | Dejar lista la versión para publicar | `node herramientas/sellar.mjs` |
 
+Las pruebas en navegador aceptan `TEMA=light` o `TEMA=dark` y `ANCHO=288`: el aspecto se comprueba de día, de noche y en un teléfono con la letra grande.
+
+**El aspecto** sigue una sola regla, la misma en las dos apps (final de `estilo.css`): lo que se aprieta sobresale, lo que se lee es una chapa, lo que se escribe es un hueco y lo que se mide va en pantalla oscura. El color nunca va solo.
+
 **Sellar** recalcula la versión de la copia sin conexión. Si no se hace, los celulares siguen con la anterior; `node --test` avisa.
 
 Cada pull request y cada cambio en `main` corren solos `node --test` y `abre.mjs` en GitHub (`.github/workflows/probar.yml`): el tilde verde quiere decir que la app abre, se usa y anda sin conexión. El recorrido completo (`uso.mjs`) y compilar la placa no: van a mano.
