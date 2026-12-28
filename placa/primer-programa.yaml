@@ -1,6 +1,6 @@
-# Primer programa: un LED y un sensor de temperatura, desde el celular, sin router ni internet.
+# Primer programa: un LED, un sensor de temperatura y la práctica de arranque y parada, desde el celular, sin router ni internet.
 # La placa crea la red "Lab" y muestra su página en http://192.168.4.1
-# No maneja relés ni 220 V. Cableado: guias/armar-la-placa.html
+# No maneja relés ni 220 V. Cableado: guias/armar-la-placa.html y, el de la práctica, en la app (practicas/arranque.js).
 
 esphome:
   name: lab
@@ -34,6 +34,9 @@ web_server:
     - id: grupo_control
       name: "Prender y apagar"
       sorting_weight: 10
+    - id: grupo_practica
+      name: "Práctica: arranque y parada"
+      sorting_weight: 15
     - id: grupo_medir
       name: "Medir"
       sorting_weight: 20
@@ -57,11 +60,22 @@ switch:
 
 # Si se va el último celular, se apaga lo que haya quedado prendido.
 globals:
+  - id: marchando
+    type: bool
+    initial_value: "false"
   - id: sin_nadie
     type: int
     initial_value: "0"
 
 interval:
+  # Práctica: la cuenta del arranque y parada. Es la misma de practicas/arranque.js; una prueba avisa si dejan de coincidir.
+  # Acá mandan los pulsadores: el motor no se apaga porque se vaya el celular, pero sí arranca siempre parado.
+  - interval: 20ms
+    then:
+      - lambda: |-
+          bool parada = id(contacto).active_index().value_or(0) == 0 ? id(e_parada).state : !id(e_parada).state;
+          id(marchando) = parada && (id(e_marcha).state || id(marchando));
+          if (id(marchando)) id(motor).turn_on(); else id(motor).turn_off();
   - interval: 1s
     then:
       - lambda: |-
@@ -95,3 +109,44 @@ text_sensor:
     hide_timestamp: true
     web_server:
       sorting_group_id: grupo_placa
+
+# --- Práctica: arranque y parada ---
+# GPIO18 marcha y GPIO19 parada, a 3,3 V. GPIO22 al LED que hace de motor, con su resistencia.
+select:
+  - platform: template
+    id: contacto
+    name: "Parada cableada con"
+    options: ["Contacto cerrado", "Contacto abierto"]
+    initial_option: "Contacto cerrado"
+    optimistic: true
+    web_server:
+      sorting_group_id: grupo_practica
+    on_value:
+      then:
+        - lambda: "id(marchando) = false;"
+
+binary_sensor:
+  - platform: gpio
+    id: e_marcha
+    name: "Entrada marcha"
+    pin: {number: GPIO18, mode: {input: true, pulldown: true}}
+    filters: [{delayed_on_off: 20ms}]
+    web_server:
+      sorting_group_id: grupo_practica
+  - platform: gpio
+    id: e_parada
+    name: "Entrada parada"
+    pin: {number: GPIO19, mode: {input: true, pulldown: true}}
+    filters: [{delayed_on_off: 20ms}]
+    web_server:
+      sorting_group_id: grupo_practica
+  - platform: template
+    name: "Motor"
+    lambda: "return id(marchando);"
+    web_server:
+      sorting_group_id: grupo_practica
+
+output:
+  - platform: gpio
+    id: motor
+    pin: GPIO22

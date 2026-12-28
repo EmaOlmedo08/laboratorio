@@ -4,7 +4,7 @@
 //   node herramientas/sellar.mjs --revisar  solo avisa si falta sellar
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const lista = ["index.html", "cargar.html", "estilo.css", "manifest.webmanifest", "docs/para-gemini.md", ...["js", "guias", "iconos", "letras"].flatMap((d) => fs.readdirSync(path.join(raiz, d)).sort().map((f) => `${d}/${f}`))]; // cargador/ no va: cargar por cable se hace con internet
+const lista = ["index.html", "cargar.html", "estilo.css", "manifest.webmanifest", "docs/para-gemini.md", ...["js", "practicas", "guias", "iconos", "letras"].flatMap((d) => fs.readdirSync(path.join(raiz, d)).sort().map((f) => `${d}/${f}`))]; // cargador/ no va: cargar por cable se hace con internet
 const h = crypto.createHash("sha256");
 for (const f of lista) h.update(f + "\0").update(fs.readFileSync(path.join(raiz, f)));
 const archivo = path.join(raiz, "sw.js"), viejo = fs.readFileSync(archivo, "utf8");

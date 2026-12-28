@@ -2,7 +2,7 @@
 // Así cada cambio queda registrado y dos copias se pueden juntar sin perder ni contar dos veces.
 export const CLAVE = "laboratorio:datos"; // con prefijo: Entrenamiento comparte la misma dirección web
 export const VERSION_DATOS = 1;
-export const vacio = () => ({ version: VERSION_DATOS, piezas: {}, movimientos: [], proyectos: {}, pedidos: {}, ultimaCopia: null, desde: null });
+export const vacio = () => ({ version: VERSION_DATOS, piezas: {}, movimientos: [], proyectos: {}, pedidos: {}, practicas: {}, ultimaCopia: null, desde: null });
 
 // Para pasar de la versión N a la N+1: MIGRACIONES[N] = (datos) => datosNuevos. Sumá su prueba en pruebas/datos.test.mjs.
 const MIGRACIONES = {};
@@ -13,7 +13,7 @@ export function migrar(d) {
   let x = structuredClone(d);
   while (x.version < VERSION_DATOS) { if (!MIGRACIONES[x.version]) throw Error(`no sé leer la versión ${x.version}`); x = MIGRACIONES[x.version](x); }
   const v = vacio(); for (const k of Object.keys(v)) if (x[k] === undefined) x[k] = v[k];
-  if (!esObjeto(x.piezas) || !esObjeto(x.proyectos) || !esObjeto(x.pedidos) || !Array.isArray(x.movimientos) || x.movimientos.some((m) => !esObjeto(m) || !m.id || !x.piezas[m.pieza] || !Number.isFinite(m.n))) throw Error("los datos están incompletos");
+  if (!esObjeto(x.piezas) || !esObjeto(x.proyectos) || !esObjeto(x.pedidos) || !esObjeto(x.practicas) || !Array.isArray(x.movimientos) || x.movimientos.some((m) => !esObjeto(m) || !m.id || !x.piezas[m.pieza] || !Number.isFinite(m.n))) throw Error("los datos están incompletos");
   return x;
 }
 
@@ -91,6 +91,9 @@ export function pedir(d, proyecto, pieza, n, ahora = Date.now()) {
 /** Saca del stock todo lo que el proyecto tiene reservado. */
 export function usarReservadas(d, proyecto, ahora = Date.now()) { const l = lista(d, proyecto).filter((x) => x.reservadas); for (const x of l) mover(d, { pieza: x.pieza.id, tipo: "salio", n: x.reservadas, proyecto }, ahora); return l.length; }
 
+/** Lo que se va viendo en una práctica: { modo, paso, sub, dijo, vio, texto, hecha: { t, placa, dijo } }. Entrenamiento lee «hecha». */
+export function anotarPractica(d, id, x, ahora = Date.now()) { d.practicas[id] = { ...d.practicas[id], ...x, t: ahora }; d.desde ||= ahora; }
+
 /* ---------- Copias y salidas ---------- */
 export const copia = (d, ahora = new Date()) => ({ app: "laboratorio", exportado: ahora.toISOString(), datos: { ...d, ultimaCopia: ahora.toISOString() } });
 /** Junta una copia con lo que ya hay: suma lo que falta y, si algo cambió en los dos lados, gana lo último. */
@@ -98,6 +101,7 @@ export function juntar(actual, archivo) {
   if (archivo?.app !== "laboratorio") throw Error("ese archivo no es una copia de esta app");
   const o = migrar(archivo.datos), r = structuredClone(actual), antes = r.movimientos.length;
   for (const c of ["piezas", "proyectos", "pedidos"]) for (const [k, x] of Object.entries(o[c])) if (!r[c][k] || x.t > r[c][k].t) r[c][k] = x;
+  for (const [k, x] of Object.entries(o.practicas)) { const y = r.practicas[k], [nueva, vieja] = !y || x.t > y.t ? [x, y] : [y, x]; r.practicas[k] = { ...nueva, hecha: nueva.hecha || vieja?.hecha, texto: nueva.texto || vieja?.texto }; } // una práctica empezada de nuevo no borra la que ya se terminó
   const m = new Map([...actual.movimientos, ...o.movimientos].map((x) => [x.id, x])); r.movimientos = [...m.values()].sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
   r.desde = Math.min(actual.desde || Infinity, o.desde || Infinity); if (!Number.isFinite(r.desde)) r.desde = null; return { datos: r, movimientos: r.movimientos.length - antes };
 }

@@ -1,27 +1,28 @@
-// Pantallas: Piezas, Proyectos, Placa y Más. Las cuentas están en datos.js.
+// Pantallas: Piezas, Proyectos, Placa y Más. El Banco está en banco.js y las cuentas, en datos.js.
 import { icono } from "./pieza.js";
 import * as L from "./datos.js";
 import { h, boton, cuantos, sinTilde, abrirHoja, cerrarHoja, copiarTexto, bajarArchivo } from "./base.js";
-import { avisoInstalar, cuidarInstalacion } from "./instalar.js";
+import { avisoInstalar, cuidarInstalacion } from "./instalar.js"; import { crearBanco } from "./banco.js";
 
 const app = document.getElementById("app"), datos = new L.Datos(localStorage), d = () => datos.d;
 let ruta = [], busca = "", filtro = "todas", aviso = "", nuevaVersion = null, protegido = null;
 const dia = (t) => new Date(t).toLocaleDateString("es-AR", { day: "numeric", month: "numeric" });
 
 /* ---------- Navegación: con #, así el botón atrás del celular no cierra la app ---------- */
-const VISTAS = { piezas: verPiezas, pieza: verPieza, proyectos: verProyectos, proyecto: verProyecto, placa: verPlaca, mas: verMas };
-const PESTANAS = [["piezas", "Piezas"], ["proyectos", "Proyectos"], ["placa", "Placa"], ["mas", "Más"]], MADRE = { pieza: "piezas", proyecto: "proyectos" };
-const ir = (v) => { if (location.hash === "#" + v) mostrar(); else location.hash = v; };
+const { verBanco, verPractica, verCortar } = crearBanco({ d, cambiar, ir, pintar });
+const VISTAS = { banco: verBanco, practica: verPractica, cortar: verCortar, piezas: verPiezas, pieza: verPieza, proyectos: verProyectos, proyecto: verProyecto, placa: verPlaca, mas: verMas };
+const PESTANAS = [["banco", "Banco"], ["proyectos", "Proyectos"], ["piezas", "Piezas"], ["mas", "Más"]], MADRE = { pieza: "piezas", proyecto: "proyectos", placa: "banco" };
+function ir(v) { if (location.hash === "#" + v) mostrar(); else location.hash = v; }
 function mostrar() {
   ruta = location.hash.slice(1).split("/"); const [v, id] = ruta;
-  if (!VISTAS[v] || (v === "pieza" && (!d().piezas[id] || d().piezas[id].borrada)) || (v === "proyecto" && (!d().proyectos[id] || d().proyectos[id].borrado))) ruta = [MADRE[v] || "piezas"];
+  if (!VISTAS[v] || (v === "pieza" && (!d().piezas[id] || d().piezas[id].borrada)) || (v === "proyecto" && (!d().proyectos[id] || d().proyectos[id].borrado))) ruta = [MADRE[v] || "banco"];
   cerrarHoja(); pintar();
 }
 addEventListener("hashchange", () => { aviso = ""; mostrar(); });
 function pintar(mismoLugar) {
-  const y = mismoLugar ? app.querySelector("main")?.scrollTop : 0, v = VISTAS[ruta[0]](ruta[1]);
-  const main = h("main", { tabindex: "-1" }, datos.error && h("p", { class: "peligro", role: "alert" }, datos.error), nuevaVersion && h("div", { class: "aviso", style: "margin:0 0 14px" }, h("span", {}, "Hay una versión nueva de la app."), boton("Actualizar", actualizar, "enlace")), ruta[0] === "piezas" && avisoInstalar(), v.main);
-  app.replaceChildren(...[main, v.footer && h("footer", {}, v.footer), h("nav", { "aria-label": "Pantallas" }, PESTANAS.map(([id, t]) => boton(t, () => ir(id), "", { "data-i": id, "aria-current": (MADRE[ruta[0]] || ruta[0]) === id && "page" })))].filter(Boolean));
+  const y = mismoLugar ? app.querySelector("main")?.scrollTop : 0, v = VISTAS[ruta[0]](ruta[1]); if (!v) { ruta = ["banco"]; return pintar(); } // una práctica sin empezar
+  const main = h("main", { tabindex: "-1" }, datos.error && h("p", { class: "peligro", role: "alert" }, datos.error), nuevaVersion && h("div", { class: "aviso", style: "margin:0 0 14px" }, h("span", {}, "Hay una versión nueva de la app."), boton("Actualizar", actualizar, "enlace")), ruta[0] === "banco" && avisoInstalar(), v.main);
+  app.replaceChildren(...[v.header, main, v.footer && h("footer", {}, v.footer), !v.header && h("nav", { "aria-label": "Pantallas" }, PESTANAS.map(([id, t]) => boton(t, () => ir(id), "", { "data-i": id, "aria-current": (MADRE[ruta[0]] || ruta[0]) === id && "page" })))].filter(Boolean));
   if (mismoLugar) main.scrollTop = y; else main.focus({ preventScroll: true });
 }
 /** Hace un cambio, lo guarda y vuelve a pintar. Si algo no va, devuelve el motivo y no cambia nada. */
@@ -140,11 +141,9 @@ function verProyecto(id) {
 
 /* ---------- Placa ---------- */
 function verPlaca() {
-  const guia = (t, de, a) => h("a", { href: a }, h("span", { class: "n" }, t), h("span", { class: "d" }, de));
-  return { main: [h("h1", {}, "La placa"), h("p", { style: "margin-top:10px" }, "La ESP32 crea su propia red wifi y muestra una página para prender, apagar y medir. No hace falta internet."),
+  return { main: [h("a", { class: "salir", "data-i": "volver", href: "#banco" }, "Banco"), h("h1", {}, "La placa"), h("p", { style: "margin-top:10px" }, "La ESP32 crea su propia red wifi y muestra una página para prender, apagar y medir. No hace falta internet."),
     h("div", { class: "guia" }, h("h2", {}, "Para manejarla"), h("ol", { style: "margin-top:0" }, h("li", {}, "Enchufala y esperá unos 20 segundos."), h("li", {}, "En el wifi del celular elegí la red «Lab» y poné su clave. Si avisa que no tiene internet, quedate conectado igual."), h("li", {}, "Abrí la página. Si no abre, apagá los datos móviles un momento.")),
-      h("a", { class: "boton", href: "http://192.168.4.1/", target: "_blank", rel: "noopener", style: "margin-top:14px" }, "Abrir la página de la placa")),
-    h("h2", {}, "Guías"), h("div", { class: "renglones", style: "margin-top:0" }, guia("Cargarle el programa", "Con el cable, una sola vez", "cargar.html"), guia("Armar la placa", "Un LED y un sensor de temperatura", "guias/armar-la-placa.html"), guia("Probar un relé", "Antes de conectarle cualquier cosa", "guias/probar-un-rele.html")), h("p", { class: "chico suave", style: "margin-top:12px" }, "Las guías se leen sin internet. Para cargar el programa por primera vez sí hace falta.")] };
+      h("a", { class: "boton", href: "http://192.168.4.1/", target: "_blank", rel: "noopener", style: "margin-top:14px" }, "Abrir la página de la placa"))] };
 }
 
 /* ---------- Más ---------- */
@@ -160,7 +159,7 @@ function verMas() {
     h("h2", {}, "Preguntarle a la IA"), h("p", { class: "chico suave", style: "margin-bottom:12px" }, "Con lo que tenés cargado, para que no te proponga piezas que no hay."), boton("Armar la pregunta", () => preguntar(), "boton sec"),
     h("div", { class: "aparte" }, h("h2", { style: "margin-top:0" }, "Copia de seguridad"), h("p", { class: "chico suave", style: "margin-bottom:12px" }, d().ultimaCopia ? `La última es del ${new Date(d().ultimaCopia).toLocaleDateString("es-AR")}.` : "El inventario vive solo en este teléfono. Guardá una copia por semana, por ejemplo en Drive.", protegido === false ? " El teléfono podría borrarlo si se queda sin espacio." : ""),
       h("div", { class: "dos" }, boton("Guardar copia", guardarCopia, "boton sec"), boton("Traer copia", () => archivo.click(), "boton sec")), archivo, n > 0 && h("div", { class: "enlaces" }, boton("Bajar una planilla (CSV)", () => { bajarArchivo(`inventario-${hoy()}.csv`, L.csv(d()), "text/csv"); aviso = "La planilla quedó en Descargas."; pintar(); }, "enlace"))),
-    h("div", { class: "aparte" }, boton("Borrar todo", () => abrirHoja("¿Borrar todo?", h("p", {}, "Se borran piezas, proyectos y movimientos de este teléfono. Si no guardaste una copia, no se recupera."), h("div", { class: "dos" }, boton("Borrar", () => { datos.d = L.vacio(); datos.guardar(); aviso = "Se borró todo."; cerrarHoja(); pintar(); }, "boton sec borra"), boton("Cancelar", cerrarHoja))), "enlace borra", { "data-i": "borrar" }))] };
+    h("div", { class: "aparte" }, boton("Borrar todo", () => abrirHoja("¿Borrar todo?", h("p", {}, "Se borran piezas, proyectos, movimientos y prácticas de este teléfono. Si no guardaste una copia, no se recupera."), h("div", { class: "dos" }, boton("Borrar", () => { datos.d = L.vacio(); datos.guardar(); aviso = "Se borró todo."; cerrarHoja(); pintar(); }, "boton sec borra"), boton("Cancelar", cerrarHoja))), "enlace borra", { "data-i": "borrar" }))] };
 }
 const hoy = () => { const x = new Date(); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
 function guardarCopia() { bajarArchivo(`laboratorio-${hoy()}.json`, JSON.stringify(L.copia(d()))); d().ultimaCopia = new Date().toISOString(); datos.guardar(); aviso = "La copia quedó en Descargas. Subila a Drive para tenerla fuera del teléfono."; pintar(); }
@@ -181,4 +180,4 @@ async function sinConexion() {
   mirar(); r.addEventListener("updatefound", () => r.installing?.addEventListener("statechange", mirar)); document.addEventListener("visibilitychange", () => { if (!document.hidden) r.update().catch(() => {}); });
 }
 if (L.piezas(d()).length) cuidar();
-mostrar(); cuidarInstalacion("laboratorio", "M.E.W.A. Lab", () => { if (ruta[0] === "piezas") pintar(true); }); sinConexion().catch((x) => console.warn("sin copia para usar sin internet:", x));
+mostrar(); cuidarInstalacion("laboratorio", "M.E.W.A. Lab", () => { if (ruta[0] === "banco") pintar(true); }); sinConexion().catch((x) => console.warn("sin copia para usar sin internet:", x));

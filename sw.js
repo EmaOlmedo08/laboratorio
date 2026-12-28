@@ -1,6 +1,6 @@
 // Copia sin conexión. VERSION y ARCHIVOS los escribe herramientas/sellar.mjs: no se editan a mano.
-const VERSION = "a848f5cd0f";
-const ARCHIVOS = ["./","index.html","cargar.html","estilo.css","manifest.webmanifest","docs/para-gemini.md","js/app.js","js/base.js","js/cargar.js","js/datos.js","js/instalar.js","js/pieza.js","guias/armar-la-placa.html","guias/probar-un-rele.html","iconos/icono-192.png","iconos/icono-512.png","iconos/icono-lleno-512.png","letras/OFL.txt","letras/barlow-400.woff","letras/barlow-600.woff"];
+const VERSION = "891b99c37f";
+const ARCHIVOS = ["./","index.html","cargar.html","estilo.css","manifest.webmanifest","docs/para-gemini.md","js/app.js","js/banco.js","js/base.js","js/cargar.js","js/circuito.js","js/datos.js","js/instalar.js","js/pieza.js","js/protoboard.js","practicas/arranque.js","guias/armar-la-placa.html","guias/probar-un-rele.html","iconos/icono-192.png","iconos/icono-512.png","iconos/icono-lleno-512.png","letras/OFL.txt","letras/barlow-400.woff","letras/barlow-600.woff"];
 const PREFIJO = "laboratorio-", CACHE = PREFIJO + VERSION;
 
 self.addEventListener("install", (ev) => ev.waitUntil(
