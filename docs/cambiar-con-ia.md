@@ -61,6 +61,6 @@ Leé AGENTS.md y docs/codigo.md. Explicame cómo funciona [una parte de la app] 
 ## Si algo sale mal
 - **La IA no puede crear la propuesta.** Pedile: «Subí los cambios a una rama nueva y pasame el enlace para abrir el pull request». Nunca le des una contraseña ni una clave.
 - **Aceptaste algo y quedó peor.** Entrá a ese pull request, ya cerrado, y tocá «Revert». GitHub prepara otro que lo deshace: tocá «Create pull request» y aceptalo como los demás.
-- **La app da error 404.** Falta prender la página: en Settings → Pages del repositorio, donde dice «Branch», elegí *main* y tocá «Save».
+- **La app da error 404.** Falta prender la página: [entrá acá](https://github.com/EmaOlmedo08/laboratorio/settings/pages#pages-source-label), tocá «None», elegí *main* y tocá «Save».
 - **El cambio no llega al celular.** Pedile: «Fijate si falta sellar y si la página se publicó». Si se publicó y no aparece, cerrá la app y volvé a abrirla con internet.
 - **Se perdió o da vueltas.** Empezá una conversación nueva. Lo que sabe del proyecto está escrito acá, no en el chat.
